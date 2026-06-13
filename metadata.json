@@ -1,0 +1,6 @@
+{
+  "name": "3D Interactive Dashboard",
+  "description": "Dashboard interaktif dengan efek 3D canggih, responsive lengkap, fitur siang/malam, serta integrasi database lokal dan Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

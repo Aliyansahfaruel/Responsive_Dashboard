@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net - Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // global helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper to validate standard ID sizes
+    function isValidId(id) {
+       return id is string && id.size() <= 128;
+    }
+
+    // 2. Collection: stats
+    match /stats/{statId} {
+      allow read: if true; // Semua pengunjung diizinkan membaca metrik
+      allow write: if true; // Diizinkan untuk interaksi pembaruan nilai statistik
+    }
+
+    // 3. Collection: activities
+    match /activities/{activityId} {
+      allow read: if true;
+      allow create, update, delete: if true; // Memungkinkan manipulasi log keuangan real-time
+    }
+
+    // 4. Collection: tasks
+    match /tasks/{taskId} {
+      allow read: if true;
+      allow create, update, delete: if true; // Memungkinkan pengaturan papan tugas secara interaktif
+    }
+  }
+}

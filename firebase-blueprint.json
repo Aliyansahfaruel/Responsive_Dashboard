@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "StatItem": {
+      "title": "StatItem",
+      "description": "Daftar metrik statistik dashboard",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "value": { "type": "number" },
+        "change": { "type": "number" },
+        "trend": { "type": "string" },
+        "unit": { "type": "string" },
+        "color": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "name", "value", "trend", "unit", "color", "icon"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Log aktifitas pendapatan dan pengeluaran keuangan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["income", "expense", "info"] },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "amount", "type", "timestamp"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Daftar penugasan tim dan status penyelesaian",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "assignee": { "type": "string" },
+        "progress": { "type": "number" },
+        "status": { "type": "string", "enum": ["To Do", "In Progress", "Completed"] }
+      },
+      "required": ["id", "title", "assignee", "progress", "status"]
+    }
+  },
+  "firestore": {
+    "/stats/{statId}": {
+      "schema": "StatItem",
+      "description": "Penyimpanan data komparatif metrik statistik di dashboard"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Arus transaksi keuangan dan log kegiatan operasional"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Penugasan tim development dan audit dashboard 3D"
+    }
+  }
+}
